@@ -1,0 +1,60 @@
+# OceanBase Healer Configuration
+
+# OceanBase connection
+oceanbase:
+  host: "127.0.0.1"
+  port: 2881
+  user: "root"
+  password: ""
+  database: "test"
+  cluster_name: "obcluster"
+
+# Prometheus connection
+prometheus:
+  url: "http://127.0.0.1:9090"
+  timeout: 30
+
+# Health assessment
+health:
+  check_interval: 10  # seconds
+  recovery_timeout: 300  # seconds (5 minutes budget like autoresearch)
+  improvement_threshold: 10  # health score improvement to consider success
+
+# Tunable parameters (Agent can modify these)
+parameters:
+  # System parameters the agent can adjust
+  tunable:
+    - name: "cpu_count"
+      min: 1
+      max: 16
+      default: 4
+      description: "Number of CPU cores for OceanBase"
+    
+    - name: "memory_limit"
+      min: "1G"
+      max: "64G"
+      default: "8G"
+      description: "Memory limit for OceanBase"
+    
+    - name: "parallel_servers_target"
+      min: 1
+      max: 10000
+      default: 100
+      description: "Target parallel servers"
+    
+    - name: "ob_sql_work_area_percentage"
+      min: 1
+      max: 100
+      default: 5
+      description: "SQL work area percentage"
+
+# Alert weights for health scoring
+alert_weights:
+  OceanBase_down: 50
+  OceanBase_high_latency: 20
+  OceanBase_connection_full: 15
+  OceanBase_slow_query: 10
+  OceanBase_memory_high: 10
+  OceanBase_cpu_high: 5
+  OceanBase_disk_full: 30
+  OceanBase_replication_lag: 15
